@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import CheckMarkIcon from "../assets/images/icons/checkmark.png";
 import "./HomePage.css";
+import { formatMoney } from "../utils/money";
 
 
 export function HomePage({ cart }) {
@@ -46,7 +47,7 @@ export function HomePage({ cart }) {
               <div className="product-rating-count link-primary">{product.rating.count}</div>
             </div>
 
-            <div className="product-price">${(product.priceCents / 100).toFixed(2)}</div>
+            <div className="product-price">{formatMoney(product.priceCents)}</div>
 
             <div className="product-quantity-container">
               <select>
