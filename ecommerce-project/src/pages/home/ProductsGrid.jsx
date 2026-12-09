@@ -1,27 +1,9 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import Header from "../components/Header";
-import CheckMarkIcon from "../assets/images/icons/checkmark.png";
-import "./HomePage.css";
-import { formatMoney } from "../utils/money";
+import { formatMoney } from "../../utils/money";
+import CheckMarkIcon from "../../assets/images/icons/checkmark.png";
 
-export function HomePage({ cart }) {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    axios.get("/api/products").then((response) => {
-      setProducts(response.data);
-    });
-  }, []);
-
+const ProductsGrid = ({ products }) => {
   return (
-    <>
-      <title>Ecommerce project</title>
-      <link rel="icon" type="image/svg+xml" href="/home-favicon.png" />
-      <Header cart={cart} />
-
-      <div className="home-page">
-        <div className="products-grid">
+    <div className="products-grid">
           {products.map((product, id) => {
             return (
               <div className="product-container" key={id}>
@@ -76,7 +58,7 @@ export function HomePage({ cart }) {
             );
           })}
         </div>
-      </div>
-    </>
-  );
+  )
 }
+
+export default ProductsGrid
