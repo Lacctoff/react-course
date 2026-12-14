@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 
 const OrdersPage = ({ cart }) => {
+
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
