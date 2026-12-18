@@ -4,13 +4,39 @@ import LogoMobileWhite from "../assets/images/mobile-logo-white.png";
 import CartIcon from "../assets/images/icons/cart-icon.png";
 import SearchIcon from "../assets/images/icons/search-icon.png";
 import "./Header2.css";
+import { useState } from "react";
 
 const Header = ({ cart }) => {
+  const [searchInput, setSearchInput] = useState('');
+
   let totalQuantity = 0;
 
   cart.forEach((cartItem) => {
     totalQuantity += cartItem.quantity;
   })
+
+  const handleSearchKeyPress = (event) => {
+    const keyPressed = event.key;
+
+    if (keyPressed === 'Enter') {
+      handleSearch();
+    } else if (keyPressed === 'Escape') {
+      setSearchInput('');
+    }
+  };
+
+  const updateSearchInput = (event) => {
+    setSearchInput(event.target.value);
+  };
+
+  const handleSearch = () => {
+    console.log(searchInput);
+
+    setSearchInput('');
+  }
+
+  
+
   return (
     <div className="header">
         <div className="left-section">
@@ -21,9 +47,13 @@ const Header = ({ cart }) => {
         </div>
 
         <div className="middle-section">
-          <input className="search-bar" type="text" placeholder="Search" />
+          <input className="search-bar" type="text" placeholder="Search" 
+            value={searchInput}
+            onChange={updateSearchInput}
+            onKeyDown={handleSearchKeyPress}
+          />
 
-          <button className="search-button">
+          <button className="search-button" onClick={handleSearch}>
             <img className="search-icon" src={SearchIcon} />
           </button>
         </div>

@@ -26,7 +26,7 @@ const OrderSummary = ({ cart, deliveryOptions, loadCart }) => {
 
               <div className="cart-item-details-grid">
                 {/* Cart item details here */}
-                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} />
+                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} loadCart={loadCart} />
 
                 {/* Delivery Options component here */}
                 <DeliveryOptions
