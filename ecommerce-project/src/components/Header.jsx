@@ -1,13 +1,20 @@
-import { NavLink } from "react-router";
+import { NavLink, useSearchParams } from "react-router";
 import LogoWhite from "../assets/images/logo-white.png";
 import LogoMobileWhite from "../assets/images/mobile-logo-white.png";
 import CartIcon from "../assets/images/icons/cart-icon.png";
 import SearchIcon from "../assets/images/icons/search-icon.png";
 import "./Header2.css";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 const Header = ({ cart }) => {
-  const [searchInput, setSearchInput] = useState('');
+  const [searchParams] = useSearchParams();
+  
+
+  const searchText = searchParams.get('search');
+
+  const [searchInput, setSearchInput] = useState(searchText || '');
+  const navigate = useNavigate();
 
   let totalQuantity = 0;
 
@@ -30,9 +37,8 @@ const Header = ({ cart }) => {
   };
 
   const handleSearch = () => {
+    navigate(`/?search=${searchInput}`);
     console.log(searchInput);
-
-    setSearchInput('');
   }
 
   
