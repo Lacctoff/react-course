@@ -44,7 +44,7 @@ const CheckoutPage = ({ cart, loadCart }) => {
           />
 
           {/* Payment summary component here */}
-          <PaymentSummary paymentSummary={paymentSummary} />
+          <PaymentSummary paymentSummary={paymentSummary} loadCart={loadCart} />
         </div>
       </div>
     </>
