@@ -1,6 +1,7 @@
 import DeliveryOptions from "./DeliveryOptions";
 import CartItemDetails from "./CartItemDetails";
 import DeliveryDate from "./DeliveryDate";
+import axios from "axios";
 
 const OrderSummary = ({ cart, deliveryOptions, loadCart }) => {
   return (
@@ -12,6 +13,12 @@ const OrderSummary = ({ cart, deliveryOptions, loadCart }) => {
               return deliveryOption.id === cartItem.deliveryOptionId;
             },
           );
+
+          // delete product from cart
+          const deleteCartItem = async () => {
+            await axios.delete(`/api/cart-items/${cartItem.productId}`);
+            await loadCart();
+          }
           return (
             <div key={productId} className="cart-item-container">
               {/* Delivery date comes here */}
@@ -19,7 +26,7 @@ const OrderSummary = ({ cart, deliveryOptions, loadCart }) => {
 
               <div className="cart-item-details-grid">
                 {/* Cart item details here */}
-                <CartItemDetails cartItem={cartItem} />
+                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} />
 
                 {/* Delivery Options component here */}
                 <DeliveryOptions
